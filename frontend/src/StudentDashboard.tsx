@@ -199,6 +199,7 @@ export default function StudentDashboard() {
         <nav className="space-y-1">
           <a
             href="#overview"
+            onClick={() => setActiveView('profile')}
             className="flex items-center gap-3 rounded-xl bg-indigo-50 px-3 py-2.5 text-sm font-semibold text-indigo-700"
           >
             <LayoutDashboard size={18} />
@@ -206,6 +207,7 @@ export default function StudentDashboard() {
           </a>
           <a
             href="#personal"
+            onClick={() => setActiveView('profile')}
             className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-slate-50"
           >
             <UserRound size={18} />
@@ -213,6 +215,7 @@ export default function StudentDashboard() {
           </a>
           <a
             href="#academics"
+            onClick={() => setActiveView('profile')}
             className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-slate-50"
           >
             <BookOpen size={18} />
@@ -220,6 +223,7 @@ export default function StudentDashboard() {
           </a>
           <a
             href="#skills"
+            onClick={() => setActiveView('profile')}
             className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-slate-50"
           >
             <Code2 size={18} />
@@ -227,6 +231,7 @@ export default function StudentDashboard() {
           </a>
           <a
             href="#career"
+            onClick={() => setActiveView('profile')}
             className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-slate-50"
           >
             <FileText size={18} />
@@ -291,14 +296,7 @@ export default function StudentDashboard() {
 
         {activeView === 'opportunities' ? (
           <div className="p-4 sm:p-6">
-            <button
-              type="button"
-              onClick={() => setActiveView('profile')}
-              className="mb-4 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50"
-            >
-              Back to student profile
-            </button>
-            <StudentOpportunities />
+            <StudentOpportunities onBackToProfile={() => setActiveView('profile')} />
           </div>
         ) : (
         <div id="overview" className="mx-auto max-w-5xl px-5 py-8 sm:px-8">

@@ -27,7 +27,11 @@ type JobTypeFilter = 'all' | 'internship' | 'full_time' | 'part_time' | 'contrac
 type WorkModeFilter = 'all' | 'onsite' | 'remote' | 'hybrid'
 type PageTab = 'opportunities' | 'applications'
 
-export default function StudentOpportunities() {
+type StudentOpportunitiesProps = {
+  onBackToProfile: () => void
+}
+
+export default function StudentOpportunities({ onBackToProfile }: StudentOpportunitiesProps) {
   const { user, token } = useAuth()
 
   const [opportunities, setOpportunities] = useState<Opportunity[]>([])
@@ -152,7 +156,7 @@ export default function StudentOpportunities() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800">
       <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-8">
           <div className="flex items-center gap-3">
             <div className="grid h-10 w-10 place-items-center rounded-xl bg-indigo-600 text-white">
               <BriefcaseBusiness size={21} />
@@ -163,9 +167,18 @@ export default function StudentOpportunities() {
             </div>
           </div>
 
-          <div className="text-right">
-            <p className="text-sm font-semibold">{user?.full_name}</p>
-            <p className="text-xs capitalize text-slate-500">{user?.role}</p>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={onBackToProfile}
+              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+            >
+              Student profile
+            </button>
+            <div className="text-right">
+              <p className="text-sm font-semibold">{user?.full_name}</p>
+              <p className="text-xs capitalize text-slate-500">{user?.role}</p>
+            </div>
           </div>
         </div>
       </header>
